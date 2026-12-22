@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Lançamentos de Metal</title>
+<meta name="description" content="Lançamentos recentes de metal com vídeos embarcados, separados por mais recentes (semana e mês) e por gênero.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f5c518'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial Black' text-anchor='middle' fill='%23171310'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ece4d0; --surface:#f7f1de; --surface2:#e2d7ba; --text:#171310; --dim:#5c5344;
+    --border:#171310; --accent:#f5c518; --on-accent:#171310; --blood:#b91c1c; --toxic:#4d7c0f;
+    --ink:#171310; --on-ink:#f5efe4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0a09; --surface:#171412; --surface2:#221e1a; --text:#f5efe4; --dim:#a89e8d;
+      --border:#3a342c; --blood:#ef4444; --toxic:#a3e635; --ink:#f5c518; --on-ink:#171310;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif}
+  .hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,#171310 14px 28px)}
+  main{max-width:72rem;margin:0 auto;padding:0 1rem 2.5rem}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:1rem 0}
+  .bar .brand{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.125rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0}
+  .bar .brand b{color:var(--blood)}
+  .bar .collected{margin-left:auto;color:var(--dim);font-size:.95rem}
+  .stamp{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;padding:.05rem .45rem;transform:rotate(-2deg);display:inline-block}
+  .hero{display:grid;gap:1.25rem;align-items:center}
+  @media(min-width:1024px){.hero{grid-template-columns:1fr 1.4fr}}
+  .hero h1{font-family:Anton,"Arial Narrow",sans-serif;font-size:clamp(2.6rem,8vw,3.8rem);line-height:.95;text-transform:uppercase;margin:.75rem 0 0;overflow-wrap:break-word}
+  .hero .track{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:600;margin:.5rem 0 0}
+  .hero .summary{color:var(--dim);max-width:60ch}
+  .tag{background:var(--accent);color:var(--on-accent);padding:.1rem .5rem;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .counts{font-family:"Barlow Condensed",sans-serif;font-size:1.125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .counts b{color:var(--blood)}
+  a{color:inherit}
+  .torn{background:#171310;padding:.5rem;box-shadow:8px 8px 0 var(--accent);
+    clip-path:polygon(0 6px,4% 0,12% 5px,24% 1px,38% 6px,52% 0,66% 5px,80% 1px,92% 6px,100% 2px,100% calc(100% - 6px),94% 100%,82% calc(100% - 5px),68% 100%,54% calc(100% - 6px),40% 100%,26% calc(100% - 5px),14% 100%,5% calc(100% - 6px),0 100%)}
+  .video{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .controls{margin-top:2.5rem;border-top:2px solid var(--border);border-bottom:2px solid var(--border);padding:1rem 0}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .row + .row{margin-top:.75rem}
+  button{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;cursor:pointer;min-height:2.25rem}
+  .seg{display:flex;border:2px solid var(--border)}
+  .seg button{border:0;background:var(--surface);color:var(--text);padding:.5rem 1rem}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+  .chip{border:2px solid var(--border);background:var(--surface);color:var(--text);padding:.35rem .75rem}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  .gchip{border:0;background:var(--surface2);color:var(--text);padding:.25rem .75rem}
+  .gchip[aria-pressed="true"]{background:var(--blood);color:#fff}
+  .search{margin-left:auto}
+  .search input{border:2px solid var(--border);background:var(--surface);color:var(--text);padding:.5rem .75rem;font-size:1rem;width:11rem;min-height:2.25rem}
+  section.list{margin-top:2.5rem}
+  section.list h2{font-family:Anton,"Arial Narrow",sans-serif;font-size:clamp(1.8rem,5vw,2.4rem);text-transform:uppercase;margin:0;display:inline-block;vertical-align:baseline}
+  .list-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem}
+  .list-head .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .grid{margin-top:1rem;display:grid;gap:1.25rem}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{display:flex;flex-direction:column;border:2px solid var(--border);background:var(--surface);box-shadow:5px 5px 0 var(--surface2)}
+  .facade{position:relative;aspect-ratio:16/9;background:#171310;overflow:hidden;border:0;padding:0;width:100%;display:block}
+  .facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .facade .shade{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+  .facade .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3.5rem;height:3.5rem;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:3px 3px 0 var(--blood)}
+  .facade .when{position:absolute;bottom:.5rem;left:.5rem;background:rgba(0,0,0,.8);color:#fff;padding:.1rem .5rem;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+  .card .body{padding:1rem;display:flex;flex-direction:column;flex:1}
+  .card h3{font-family:Anton,"Arial Narrow",sans-serif;font-size:1.25rem;text-transform:uppercase;margin:0;line-height:1.15;overflow-wrap:break-word;flex:1}
+  .fav{background:none;border:0;font-size:1.5rem;line-height:1;color:var(--dim);padding:0 .25rem;min-height:2rem}
+  .fav[aria-pressed="true"]{color:var(--blood)}
+  .card .track{font-family:"Barlow Condensed",sans-serif;font-size:1.125rem;font-weight:600;margin:.15rem 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 0}
+  .tags span{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;padding:.1rem .4rem}
+  .tags .g{background:var(--accent);color:var(--on-accent)}
+  .tags .k{background:var(--surface2)}
+  .tags .new{background:var(--blood);color:#fff}
+  .card .summary{color:var(--dim);font-size:.92rem;flex:1}
+  .links{display:flex;flex-wrap:wrap;gap:.75rem;font-size:.92rem}
+  .links a{font-weight:600}
+  .links a.src{color:var(--dim);font-weight:400}
+  footer{margin-top:3rem;border-top:2px solid var(--border);padding-top:1rem;color:var(--dim);font-size:.92rem}
+  .empty{padding:3.5rem 0;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<main>
+  <div class="bar">
+    <p class="brand">Metal novo <b>/</b> toda semana</p>
+    <p class="collected" id="collected">Carregando a coleta…</p>
+  </div>
+  <div id="app"><p class="empty">Afinando as guitarras…</p></div>
+  <footer>
+    <p>Coleta em veículos de metal (geral, Brasil e por gênero); só entra lançamento com vídeo
+    oficial e data confirmada na fonte. Esta é uma cópia estática com a data da coleta acima —
+    a página viva, atualizada diariamente, fica no Muse. Toca na capa para assistir aqui mesmo,
+    ou abre no YouTube.</p>
+  </footer>
+</main>
+<div class="hazard" aria-hidden="true"></div>
+
+<script>
+"use strict";
+const GENRES = {thrash:"Thrash",death:"Death",black:"Black",doom:"Doom / Sludge",heavy:"Heavy / Power",prog:"Prog",metalcore:"Metalcore",outros:"Outros"};
+const GENRE_ORDER = Object.keys(GENRES);
+const KINDS = {clipe:"Clipe",single:"Single",album:"Álbum",ep:"EP",live:"Live",outro:"Lançamento"};
+const state = {view:"recencia", period:"tudo", genre:"todos", search:"", data:null, favs:new Set()};
+try { state.favs = new Set(JSON.parse(localStorage.getItem("metal-favs") || "[]")); } catch(e) {}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function daysAgo(date, ref){ return Math.round((Date.parse(ref+"T00:00:00Z") - Date.parse(date+"T00:00:00Z"))/86400000); }
+function agoLabel(d){ return d<=0 ? "hoje" : d===1 ? "ontem" : "há "+d+" dias"; }
+function dateLabel(date){
+  const [y,m,d] = date.split("-").map(Number);
+  return new Date(y, m-1, d).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
+}
+function embed(id, autoplay){
+  return "https://www.youtube-nocookie.com/embed/"+id+"?rel=0"+(autoplay?"&autoplay=1":"");
+}
+
+function card(r, ref){
+  const days = daysAgo(r.releaseDate, ref);
+  const fav = state.favs.has(r.videoId);
+  return `<article class="card">
+    <div class="video" data-video="${esc(r.videoId)}">
+      <button type="button" class="facade" data-play="${esc(r.videoId)}" aria-label="Assistir: ${esc(r.band)} — ${esc(r.title)}">
+        <img src="https://i.ytimg.com/vi/${esc(r.videoId)}/hqdefault.jpg" alt="Capa do vídeo de ${esc(r.band)} — ${esc(r.title)}" loading="lazy">
+        <span class="shade"></span><span class="play" aria-hidden="true">▶</span>
+        <span class="when">${agoLabel(days)} · ${dateLabel(r.releaseDate)}</span>
+      </button>
+    </div>
+    <div class="body">
+      <div style="display:flex;align-items:flex-start;gap:.5rem">
+        <h3>${esc(r.band)}</h3>
+        <button type="button" class="fav" data-fav="${esc(r.videoId)}" aria-pressed="${fav}" aria-label="${fav?"Desfavoritar":"Favoritar"} ${esc(r.band)}">${fav?"★":"☆"}</button>
+      </div>
+      <p class="track">“${esc(r.title)}”</p>
+      <p class="tags"><span class="g">${GENRES[r.genre]||r.genre}</span><span class="k">${KINDS[r.kind]||r.kind}</span>${days<=7?'<span class="new">Novo</span>':""}</p>
+      <p class="summary">${esc(r.summary)}</p>
+      <p class="links">
+        <a href="https://www.youtube.com/watch?v=${esc(r.videoId)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a class="src" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceName)} ↗</a>
+      </p>
+    </div>
+  </article>`;
+}
+
+function section(title, stamp, items, ref){
+  if(!items.length) return "";
+  return `<section class="list" aria-label="${esc(title)}">
+    <div class="list-head"><h2>${esc(title)}</h2><span class="stamp" style="color:var(--toxic)">${esc(stamp)}</span>
+    <span class="n">${items.length} ${items.length===1?"lançamento":"lançamentos"}</span></div>
+    <div class="grid">${items.map(r=>card(r,ref)).join("")}</div>
+  </section>`;
+}
+
+function render(){
+  const data = state.data, ref = data.collected_date, all = data.releases;
+  const q = state.search.trim().toLowerCase();
+  const filtered = all.filter(r=>{
+    const d = daysAgo(r.releaseDate, ref);
+    if(state.period==="semana" && d>7) return false;
+    if(state.period==="mes" && d>30) return false;
+    if(state.period==="favoritos" && !state.favs.has(r.videoId)) return false;
+    if(state.genre!=="todos" && r.genre!==state.genre) return false;
+    if(q && !(r.band+" "+r.title).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const featured = all[0];
+  const week = all.filter(r=>daysAgo(r.releaseDate,ref)<=7).length;
+  const month = all.filter(r=>daysAgo(r.releaseDate,ref)<=30).length;
+  const present = GENRE_ORDER.filter(g=>all.some(r=>r.genre===g));
+
+  let lists = "";
+  if(!filtered.length){
+    lists = `<p class="empty">Nada nesse filtro. Afrouxa o cinto de balas.</p>`;
+  } else if(state.view==="recencia"){
+    lists =
+      section("Esta semana","Últimos 7 dias",filtered.filter(r=>daysAgo(r.releaseDate,ref)<=7),ref) +
+      section("Este mês","8 a 30 dias atrás",filtered.filter(r=>{const d=daysAgo(r.releaseDate,ref);return d>7&&d<=30;}),ref) +
+      section("Favoritos guardados","Fora da janela",filtered.filter(r=>daysAgo(r.releaseDate,ref)>30),ref);
+  } else {
+    lists = GENRE_ORDER.map(g=>section(GENRES[g],
+      filtered.filter(r=>r.genre===g).length+" lançamento(s)",
+      filtered.filter(r=>r.genre===g),ref)).join("");
+  }
+
+  document.getElementById("app").innerHTML = `
+  <section class="hero" aria-label="Lançamento mais recente">
+    <div>
+      <span class="stamp" style="color:var(--blood)">${daysAgo(featured.releaseDate,ref)<=7?"Esta semana":"Este mês"}</span>
+      <h1>${esc(featured.band)}</h1>
+      <p class="track">“${esc(featured.title)}”</p>
+      <p class="summary">${esc(featured.summary)}</p>
+      <p><span class="tag">${GENRES[featured.genre]}</span>
+         <strong>${KINDS[featured.kind]} · ${dateLabel(featured.releaseDate)} (${agoLabel(daysAgo(featured.releaseDate,ref))})</strong></p>
+      <p style="color:var(--dim);font-size:.95rem">Fonte:
+        <a href="${esc(featured.sourceUrl)}" target="_blank" rel="noopener noreferrer"><strong>${esc(featured.sourceName)}</strong></a> ·
+        <a href="https://www.youtube.com/watch?v=${esc(featured.videoId)}" target="_blank" rel="noopener noreferrer"><strong>Assistir no YouTube</strong></a></p>
+      <p class="counts">${week} na semana <b>·</b> ${month} no mês</p>
+    </div>
+    <div class="torn"><div class="video">
+      <iframe src="${embed(featured.videoId,false)}" title="${esc(featured.band)} — ${esc(featured.title)}"
+        loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
+        referrerpolicy="no-referrer" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div></div>
+  </section>
+
+  <section class="controls" aria-label="Filtros">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Organizar por">
+        <button type="button" data-view="recencia" aria-pressed="${state.view==="recencia"}">Por recência</button>
+        <button type="button" data-view="genero" aria-pressed="${state.view==="genero"}">Por gênero</button>
+      </div>
+      <div class="row" role="group" aria-label="Período" style="margin:0">
+        ${[["tudo","Tudo"],["semana","Esta semana"],["mes","Este mês"],["favoritos","★ Favoritos"]]
+          .map(([v,l])=>`<button type="button" class="chip" data-period="${v}" aria-pressed="${state.period===v}">${l}</button>`).join("")}
+      </div>
+      <label class="search"><span hidden>Buscar banda ou título</span>
+        <input type="search" id="search" placeholder="Buscar banda…" aria-label="Buscar banda ou título" value="${esc(state.search)}">
+      </label>
+    </div>
+    <div class="row" role="group" aria-label="Gênero">
+      <button type="button" class="gchip" data-genre="todos" aria-pressed="${state.genre==="todos"}">Todos os gêneros</button>
+      ${present.map(g=>`<button type="button" class="gchip" data-genre="${g}" aria-pressed="${state.genre===g}">${GENRES[g]} (${all.filter(r=>r.genre===g).length})</button>`).join("")}
+    </div>
+  </section>
+  ${lists}`;
+
+  const search = document.getElementById("search");
+  search.addEventListener("input", ()=>{ state.search = search.value; renderListsOnly(); });
+}
+
+// Re-render preservando o foco da busca
+function renderListsOnly(){
+  const active = document.activeElement && document.activeElement.id === "search";
+  const pos = active ? document.activeElement.selectionStart : null;
+  render();
+  if(active){
+    const s = document.getElementById("search");
+    s.focus(); s.setSelectionRange(pos, pos);
+  }
+}
+
+document.getElementById("app").addEventListener("click", e=>{
+  const play = e.target.closest("[data-play]");
+  if(play){
+    const id = play.dataset.play;
+    play.parentElement.innerHTML =
+      `<iframe src="${embed(id,true)}" title="Vídeo do YouTube" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" referrerpolicy="no-referrer" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    return;
+  }
+  const fav = e.target.closest("[data-fav]");
+  if(fav){
+    const id = fav.dataset.fav;
+    state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id);
+    try { localStorage.setItem("metal-favs", JSON.stringify([...state.favs])); } catch(err) {}
+    render();
+    return;
+  }
+  const view = e.target.closest("[data-view]");
+  if(view){ state.view = view.dataset.view; render(); return; }
+  const period = e.target.closest("[data-period]");
+  if(period){ state.period = period.dataset.period; render(); return; }
+  const genre = e.target.closest("[data-genre]");
+  if(genre){ state.genre = genre.dataset.genre; render(); }
+});
+
+// Caminho relativo: funciona na raiz do domínio e em subpasta
+// (ex.: /lancamentos-de-metal/ dentro de outro site no GitHub Pages).
+fetch("./releases.json")
+  .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    state.data = data;
+    const when = new Date(data.collected_at).toLocaleDateString("pt-BR",
+      {day:"2-digit", month:"short", year:"numeric"});
+    document.getElementById("collected").textContent =
+      "Coleta de " + when + " · " + data.releases.length + " lançamentos";
+    render();
+  })
+  .catch(() => {
+    document.getElementById("collected").textContent = "";
+    document.getElementById("app").innerHTML =
+      '<p class="empty">Não consegui carregar releases.json.</p>';
+  });
+</script>
+</body>
+</html>
