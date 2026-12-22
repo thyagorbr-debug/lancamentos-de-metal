@@ -30,20 +30,13 @@
   .bar .brand b{color:var(--blood)}
   .bar .collected{margin-left:auto;color:var(--dim);font-size:.95rem}
   .stamp{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;padding:.05rem .45rem;transform:rotate(-2deg);display:inline-block}
-  .hero{display:grid;gap:1.25rem;align-items:center}
-  @media(min-width:1024px){.hero{grid-template-columns:1fr 1.4fr}}
-  .hero h1{font-family:Anton,"Arial Narrow",sans-serif;font-size:clamp(2.6rem,8vw,3.8rem);line-height:.95;text-transform:uppercase;margin:.75rem 0 0;overflow-wrap:break-word}
-  .hero .track{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:600;margin:.5rem 0 0}
-  .hero .summary{color:var(--dim);max-width:60ch}
   .tag{background:var(--accent);color:var(--on-accent);padding:.1rem .5rem;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .counts{font-family:"Barlow Condensed",sans-serif;font-size:1.125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
   .counts b{color:var(--blood)}
   a{color:inherit}
-  .torn{background:#171310;padding:.5rem;box-shadow:8px 8px 0 var(--accent);
-    clip-path:polygon(0 6px,4% 0,12% 5px,24% 1px,38% 6px,52% 0,66% 5px,80% 1px,92% 6px,100% 2px,100% calc(100% - 6px),94% 100%,82% calc(100% - 5px),68% 100%,54% calc(100% - 6px),40% 100%,26% calc(100% - 5px),14% 100%,5% calc(100% - 6px),0 100%)}
   .video{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .controls{margin-top:2.5rem;border-top:2px solid var(--border);border-bottom:2px solid var(--border);padding:1rem 0}
+  .controls{margin-top:1rem;border-top:2px solid var(--border);border-bottom:2px solid var(--border);padding:1rem 0}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
   .row + .row{margin-top:.75rem}
   button{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;cursor:pointer;min-height:2.25rem}
@@ -98,8 +91,7 @@
   <footer>
     <p>Coleta em veículos de metal (geral, Brasil e por gênero); só entra lançamento com vídeo
     oficial e data confirmada na fonte. Esta é uma cópia estática com a data da coleta acima —
-    a página viva, atualizada diariamente, fica no Muse. Toca na capa para assistir aqui mesmo,
-    ou abre no YouTube.</p>
+    a página viva, atualizada diariamente, fica no Muse. Toca na capa para assistir aqui mesmo.</p>
   </footer>
 </main>
 <div class="hazard" aria-hidden="true"></div>
@@ -120,7 +112,16 @@ function dateLabel(date){
   return new Date(y, m-1, d).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
 }
 function embed(id, autoplay){
-  return "https://www.youtube-nocookie.com/embed/"+id+"?rel=0"+(autoplay?"&autoplay=1":"");
+  return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1"+(autoplay?"&autoplay=1":"");
+}
+
+function visibleSource(r){
+  if(!r.sourceUrl || !r.sourceName) return false;
+  try {
+    const host = new URL(r.sourceUrl).hostname.toLowerCase();
+    if(host.includes("youtube") || host === "youtu.be") return false;
+  } catch(e){ return false; }
+  return !/youtube/i.test(r.sourceName);
 }
 
 function card(r, ref){
@@ -142,10 +143,7 @@ function card(r, ref){
       <p class="track">“${esc(r.title)}”</p>
       <p class="tags"><span class="g">${GENRES[r.genre]||r.genre}</span><span class="k">${KINDS[r.kind]||r.kind}</span>${days<=7?'<span class="new">Novo</span>':""}</p>
       <p class="summary">${esc(r.summary)}</p>
-      <p class="links">
-        <a href="https://www.youtube.com/watch?v=${esc(r.videoId)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-        <a class="src" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceName)} ↗</a>
-      </p>
+      ${visibleSource(r) ? `<p class="links"><a class="src" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceName)} ↗</a></p>` : ""}
     </div>
   </article>`;
 }
@@ -171,7 +169,6 @@ function render(){
     if(q && !(r.band+" "+r.title).toLowerCase().includes(q)) return false;
     return true;
   });
-  const featured = all[0];
   const week = all.filter(r=>daysAgo(r.releaseDate,ref)<=7).length;
   const month = all.filter(r=>daysAgo(r.releaseDate,ref)<=30).length;
   const present = GENRE_ORDER.filter(g=>all.some(r=>r.genre===g));
@@ -191,25 +188,7 @@ function render(){
   }
 
   document.getElementById("app").innerHTML = `
-  <section class="hero" aria-label="Lançamento mais recente">
-    <div>
-      <span class="stamp" style="color:var(--blood)">${daysAgo(featured.releaseDate,ref)<=7?"Esta semana":"Este mês"}</span>
-      <h1>${esc(featured.band)}</h1>
-      <p class="track">“${esc(featured.title)}”</p>
-      <p class="summary">${esc(featured.summary)}</p>
-      <p><span class="tag">${GENRES[featured.genre]}</span>
-         <strong>${KINDS[featured.kind]} · ${dateLabel(featured.releaseDate)} (${agoLabel(daysAgo(featured.releaseDate,ref))})</strong></p>
-      <p style="color:var(--dim);font-size:.95rem">Fonte:
-        <a href="${esc(featured.sourceUrl)}" target="_blank" rel="noopener noreferrer"><strong>${esc(featured.sourceName)}</strong></a> ·
-        <a href="https://www.youtube.com/watch?v=${esc(featured.videoId)}" target="_blank" rel="noopener noreferrer"><strong>Assistir no YouTube</strong></a></p>
-      <p class="counts">${week} na semana <b>·</b> ${month} no mês</p>
-    </div>
-    <div class="torn"><div class="video">
-      <iframe src="${embed(featured.videoId,false)}" title="${esc(featured.band)} — ${esc(featured.title)}"
-        loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
-        referrerpolicy="no-referrer" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div></div>
-  </section>
+  <p class="counts" style="margin:.5rem 0 0">${week} na semana <b>·</b> ${month} no mês</p>
 
   <section class="controls" aria-label="Filtros">
     <div class="row">
@@ -252,7 +231,7 @@ document.getElementById("app").addEventListener("click", e=>{
   if(play){
     const id = play.dataset.play;
     play.parentElement.innerHTML =
-      `<iframe src="${embed(id,true)}" title="Vídeo do YouTube" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" referrerpolicy="no-referrer" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      `<iframe src="${embed(id,true)}" title="Vídeo do lançamento" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     return;
   }
   const fav = e.target.closest("[data-fav]");

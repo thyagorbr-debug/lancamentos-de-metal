@@ -10,8 +10,8 @@
       "kind": "ep",
       "releaseDate": "2026-12-22",
       "videoId": "n5b4rJp4IH0",
-      "sourceName": "www.youtube.com",
-      "sourceUrl": "https://www.youtube.com/watch?v=n5b4rJp4IH0",
+      "sourceName": "",
+      "sourceUrl": "",
       "summary": "Segundo EP da banda britânica de thrash, com vídeo da faixa “Power to Decimate”."
     },
     {
@@ -298,7 +298,7 @@
       "videoId": "RBKzHZBHMYs",
       "sourceName": "progrockjournal.com",
       "sourceUrl": "https://progrockjournal.com/news-new-budapest-unveil-official-full-stream-for-new-album-infernal-gospel/",
-      "summary": "Banda polonesa de stoner/doom, de Łódź; álbum com stream oficial completo no YouTube."
+      "summary": "Banda polonesa de stoner/doom, de Łódź; álbum com stream oficial completo."
     },
     {
       "band": "Cry Of The Nile",
@@ -309,7 +309,7 @@
       "videoId": "FSuXdjsO2xY",
       "sourceName": "www.allmusicmagazine.co.uk",
       "sourceUrl": "https://www.allmusicmagazine.co.uk/post/cry-of-the-nile-debut-album-via-ad-nihilum-out-now-polish-death-metal-full-stream-and-tracklist",
-      "summary": "Banda polonesa de death metal; álbum de estreia com stream completo no YouTube."
+      "summary": "Banda polonesa de death metal; álbum de estreia com stream completo."
     },
     {
       "band": "Wind Wraith",
@@ -318,8 +318,8 @@
       "kind": "clipe",
       "releaseDate": "2026-12-02",
       "videoId": "T3LokNnvmyQ",
-      "sourceName": "www.youtube.com",
-      "sourceUrl": "https://www.youtube.com/watch?v=T3LokNnvmyQ",
+      "sourceName": "",
+      "sourceUrl": "",
       "summary": "Single de heavy/power metal do álbum “The Devil's Songbook”, com lyric video oficial."
     }
   ]
